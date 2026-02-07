@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT日本語レッスン：出張とオフィス</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .slide {
+            background: var(--white);
+            width: 90%;
+            max-width: 900px;
+            min-height: 550px;
+            margin: 40px 0;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            display: none;
+            position: relative;
+        }
+        .active { display: block; }
+        h1 { color: var(--primary-color); border-left: 5px solid var(--accent-color); padding-left: 15px; font-size: 24px; }
+        h2 { color: var(--accent-color); font-size: 20px; }
+        .content { margin-top: 20px; line-height: 1.6; }
+        .english { color: #7f8c8d; font-size: 0.9em; font-style: italic; }
+        
+        /* Table Styles */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: var(--primary-color); color: white; font-size: 0.9em; }
+
+        /* Button Styles */
+        .nav-buttons { margin-bottom: 20px; }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+        button:hover { background: #2980b9; }
+
+        /* Answer Box */
+        .answer {
+            background: #e8f4fd;
+            padding: 10px;
+            margin-top: 10px;
+            display: none;
+            border-left: 4px solid var(--accent-color);
+            font-weight: bold;
+        }
+
+        .roleplay-box {
+            background: #fff9db;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed #f1c40f;
+            margin-bottom: 15px;
+        }
+
+        .hint-text {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .kanji-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .kanji-item {
+            background: #eee;
+            padding: 10px;
+            text-align: center;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-buttons" style="margin-top: 20px;">
+        <button onclick="prevSlide()">Previous</button>
+        <button onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide active">
+        <h1>1. 今日の慣用句 (Idiom of the Day)</h1>
+        <div class="content">
+            <h2 style="font-size: 50px; text-align: center; margin-top: 50px;">顔が広い</h2>
+            <p style="text-align: center; font-size: 1.4em; margin-bottom: 40px;">
+                <strong>意味：</strong> 知り合いが多く、有名である。<br>
+                <span class="english">Meaning: To be well-connected / To have a wide network.</span>
+            </p>
+            <p style="background: #f9f9f9; padding: 25px; border-radius: 12px; font-size: 1.2em; border-left: 10px solid var(--accent-color);">
+                <strong>例文：</strong> 佐藤さんはIT業界でとても<strong>顔が広い</strong>ので、有名なエンジニアをたくさん知っています。<br>
+                <span class="english">Example: Mr. Sato is very well-connected in the IT industry, so he knows many famous engineers.</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>2. 今日の Can-do (Learning Goals)</h1>
+        <div class="content">
+            <ul style="font-size: 1.3em; list-style-type: none; line-height: 2.5;">
+                <li>✅ オフィスの備品の名前が言える。<br><span class="english">Can name office equipment.</span></li>
+                <li>✅ 会社のスタッフを紹介し、経験年数を話せる。<br><span class="english">Can introduce staff and talk about years of experience.</span></li>
+                <li>✅ 備品を使う許可を求めたり、与えたりできる (〜てもいいです)。<br><span class="english">Can ask for or give permission to use tools.</span></li>
+                <li>✅ 動作を始めてからの期間を説明できる (Vて〜になります)。<br><span class="english">Can describe duration since an action started.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>3. IT単語の確認 (Vocabulary)</h1>
+        <div class="content">
+            <table>
+                <tr><th>#</th><th>名詞 (Noun / Equipment)</th><th>#</th><th>IT業務 (Tasks / Verbs)</th></tr>
+                <tr><td>1</td><td>サブモニター <span class="english">(Second monitor)</span></td><td>9</td><td>環境構築する <span class="english">(To set up environment)</span></td></tr>
+                <tr><td>2</td><td>延長コード <span class="english">(Extension cord)</span></td><td>10</td><td>仕様書を確認する <span class="english">(To check specs)</span></td></tr>
+                <tr><td>3</td><td>会議室（かいぎしつ） <span class="english">(Meeting room)</span></td><td>11</td><td>不具合（バグ）を直す <span class="english">(To fix a bug)</span></td></tr>
+                <tr><td>4</td><td>弊社（へいしゃ） <span class="english">(Our company - polite)</span></td><td>12</td><td>共有（きょうゆう）する <span class="english">(To share)</span></td></tr>
+                <tr><td>5</td><td>資料（しりょう） <span class="english">(Documents)</span></td><td>13</td><td>再起動（さいきどう）する <span class="english">(To reboot)</span></td></tr>
+                <tr><td>6</td><td>開発部（かいはつぶ） <span class="english">(Dev Dept.)</span></td><td>14</td><td>デプロイする <span class="english">(To deploy)</span></td></tr>
+                <tr><td>7</td><td>名刺（めいし） <span class="english">(Business card)</span></td><td>15</td><td>借りる <span class="english">(To borrow)</span></td></tr>
+                <tr><td>8</td><td>担当者（たんとうしゃ） <span class="english">(Person in charge)</span></td><td>16</td><td>教える <span class="english">(To teach/show)</span></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>4. モデル会話 (Model Conversation)</h1>
+        <div class="content">
+            <p><strong>場面：出張先で新しいエンジニアを紹介し、備品を使います。</strong></p>
+            <div style="background: #eef9f1; padding: 25px; border-radius: 10px; font-size: 1.1em;">
+                <p><strong>佐藤：</strong>ジョンソンさん、こちらは開発部の高橋さんです。<strong>顔が広い</strong>エンジニアですよ。</p>
+                <p><strong>ジョンソン：</strong>はじめまして。高橋さんはこちらで<strong>働いて何年になりますか</strong>？</p>
+                <p><strong>高橋：</strong>この会社に入って、<strong>今年で10年になります</strong>。</p>
+                <p><strong>ジョンソン：</strong>10年！すごいですね。すみません、この<strong>サブモニターを使ってもいいですか</strong>？</p>
+                <p><strong>高橋：</strong>ええ、どうぞ。そちらの延長コードも自由に使ってください。</p>
+            </div>
+            <p class="english" style="margin-top:10px;">(Sato: Johnson-san, this is Mr. Takahashi from Dev. He's a well-connected engineer. / Johnson: Nice to meet you. How many years have you been working here? / Takahashi: It's been 10 years since I joined. / Johnson: 10 years! Wow. Excuse me, may I use this sub-monitor? / Takahashi: Sure, go ahead. Feel free to use that extension cord too.)</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>5. 文法１：〜てもいいです (Permission)</h1>
+        <div class="content">
+            <h2>V-te + もいいです</h2>
+            <p>Asking/Giving permission in IT workplace. <span class="english">(May I...? / You may...)</span></p>
+            <p><strong>Examples:</strong></p>
+            <ul>
+                <li>この仕様書を見<strong>てもいいですか</strong>？ <span class="english">(May I look at these specs?)</span></li>
+                <li>はい、見<strong>てもいいですよ</strong>。 <span class="english">(Yes, you may.)</span></li>
+            </ul>
+            <hr>
+            <h3>IT活用練習 (IT Context Practice)</h3>
+            <ol style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <li>使う → 使っ<strong>てもいいです</strong></li>
+                <li>借りる → 借り<strong>てもいいです</strong></li>
+                <li>直す → 直し<strong>てもいいです</strong></li>
+                <li>共有する → 共有し<strong>てもいいです</strong></li>
+                <li>再起動する → 再起動し<strong>てもいいです</strong></li>
+                <li>入る → 入っ<strong>てもいいです</strong></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>6. 文法２：Vて＋(Time)になります</h1>
+        <div class="content">
+            <h2>V-te + Time + にになります</h2>
+            <p>Duration since starting an action/state. <span class="english">(It has been [time] since I [verb]ed.)</span></p>
+            <p><strong>Examples:</strong></p>
+            <ul>
+                <li>この会社で<strong>働いて10年になります</strong>。<br><span class="english">It has been 10 years since I started working at this company.</span></li>
+                <li>Javaを<strong>書いて5年になります</strong>。<br><span class="english">It has been 5 years since I started writing Java.</span></li>
+                <li>日本に<strong>住んで3ヶ月になります</strong>。<br><span class="english">It has been 3 months since I started living in Japan.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>7. 応用練習 (Practice)</h1>
+        <div class="content">
+            <div class="roleplay-box">
+                <h3>Case 1: 備品の許可 (Asking for Permission)</h3>
+                <p>A: すみません、（　　　　　）を（　　　　　）もいいですか？</p>
+                <p>B: ええ、どうぞ。 / すみません、今はちょっと...</p>
+            </div>
+            
+            <div class="roleplay-box">
+                <h3>Case 2: 経験を聞く (Career History)</h3>
+                <p>A: 〇〇さんは、（　　　　　）て何年になりますか？</p>
+                <p>B: （　　　　　）になります。</p>
+            </div>
+
+            <div class="hint-text">
+                <strong>ヒント (Hints):</strong><br>
+                サブモニター、延長コード、仕様書、借りる、見る、働く、日本に住む、Pythonを書く
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>8. ディクテーション (Dictation)</h1>
+        <div class="content">
+            <p>先生が言う文章を書いてください。<br><span class="english">Write down what the teacher says.</span></p>
+            <ol>
+                <li style="margin-bottom: 30px;">Q1: (　　　　　　　　　　　　　　　　　　) <br><br>
+                    <button onclick="toggleAnswer('a1')">Check Answer</button>
+                    <div id="a1" class="answer">この会社で働いて、10年になります。</div>
+                </li>
+                
+                <li>Q2: (　　　　　　　　　　　　　　　　　　) <br><br>
+                    <button onclick="toggleAnswer('a2')">Check Answer</button>
+                    <div id="a2" class="answer">日本語の勉強をはじめてどのぐらいですか。</div>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>9. 読解 (Reading)</h1>
+        <div class="content" style="background: #fff; border: 1px solid #ccc; padding: 20px; font-size: 1.1em;">
+            <p><strong>「出張と新しいスタッフ」</strong></p>
+            <p>私は先週、東京の開発部へ出張に行きました。開発部のマネージャーはとても<strong>顔が広い</strong>人で、いろいろなエンジニアを紹介してくれました。新しい同僚のジョンソンさんは、エンジニアになって５年になります。私はジョンソンさんに「このサブモニターを使ってもいいですか」と聞きました。ジョンソンさんは「ええ、どうぞ」と親切に教えてくれました。</p>
+        </div>
+        <h3 style="margin-top:20px;">質問 (Questions):</h3>
+        <ol>
+            <li>マネージャーはどんな人ですか？</li>
+            <li>ジョンソンさんはエンジニアになって何年ですか？</li>
+            <li>私はジョンソンさんに何と言いましたか？</li>
+        </ol>
+    </div>
+
+    <div class="slide">
+        <h1>10. 漢字の問題 (Kanji Practice)</h1>
+        <div class="content">
+            <div class="kanji-grid">
+                <div class="kanji-item">1. 出張</div><div class="kanji-item">2. 会社</div><div class="kanji-item">3. 会議</div><div class="kanji-item">4. 開発</div>
+                <div class="kanji-item">5. 名前</div><div class="kanji-item">6. 使う</div><div class="kanji-item">7. 資料</div><div class="kanji-item">8. 日本</div>
+                <div class="kanji-item">9. 行く</div><div class="kanji-item">10. 見る</div><div class="kanji-item">11. 新しい</div><div class="kanji-item">12. 同僚</div>
+                <div class="kanji-item">13. 共有</div><div class="kanji-item">14. 時間</div><div class="kanji-item">15. 入る</div><div class="kanji-item">16. 上手</div>
+                <div class="kanji-item">17. 話す</div><div class="kanji-item">18. 電話</div><div class="kanji-item">19. 担当</div><div class="kanji-item">20. 親切</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h1>11. お疲れ様でした！</h1>
+        <div class="content" style="text-align: center; margin-top: 80px;">
+            <h2 style="font-size: 3em;">お疲れ様でした！<br><span style="font-size: 0.5em; color: #666;">Great job today!</span></h2>
+            <div style="background: #f8fafc; padding: 20px; border-radius: 10px; display: inline-block; margin-top: 20px; border: 1px solid #ddd;">
+                <p><strong>宿題 (Homework):</strong></p>
+                <p>自分のことを紹介してみましょう。<br>「エンジニアになって何年ですか？」「得意な言語は何ですか？」</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            // 回答をリセット
+            const answers = document.querySelectorAll('.answer');
+            answers.forEach(a => a.style.display = 'none');
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // キーボード操作
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
