@@ -45,7 +45,7 @@
         th { background-color: var(--primary-color); color: white; font-size: 0.9em; }
 
         /* Button Styles */
-        .nav-buttons { margin-bottom: 20px; }
+        .nav-buttons { margin-top: 20px; }
         button {
             padding: 10px 20px;
             cursor: pointer;
@@ -96,12 +96,26 @@
             padding: 10px;
             text-align: center;
             border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: 0.2s;
+        }
+        .kanji-item:hover { background: #e0e0e0; }
+        /* 読み仮名のスタイル */
+        .yomi {
+            display: block;
+            font-size: 0.8em;
+            color: #e74c3c;
+            visibility: hidden;
+        }
+        .kanji-item.show .yomi {
+            visibility: visible;
         }
     </style>
 </head>
 <body>
 
-    <div class="nav-buttons" style="margin-top: 20px;">
+    <div class="nav-buttons">
         <button onclick="prevSlide()">Previous</button>
         <button onclick="nextSlide()">Next</button>
     </div>
@@ -159,7 +173,7 @@
                 <p><strong>ジョンソン：</strong>はじめまして。高橋さんはこちらで<strong>働いて何年になりますか</strong>？</p>
                 <p><strong>高橋：</strong>この会社に入って、<strong>今年で10年になります</strong>。</p>
                 <p><strong>ジョンソン：</strong>10年！すごいですね。すみません、この<strong>サブモニターを使ってもいいですか</strong>？</p>
-                <p><strong>高橋：</strong>ええ、どうぞ。そちらの延長コードも自由に使ってください。</p>
+                <p><strong>高橋：</strong>ええ、どうぞ. そちらの延長コードも自由に使ってください。</p>
             </div>
             <p class="english" style="margin-top:10px;">(Sato: Johnson-san, this is Mr. Takahashi from Dev. He's a well-connected engineer. / Johnson: Nice to meet you. How many years have you been working here? / Takahashi: It's been 10 years since I joined. / Johnson: 10 years! Wow. Excuse me, may I use this sub-monitor? / Takahashi: Sure, go ahead. Feel free to use that extension cord too.)</p>
         </div>
@@ -258,13 +272,29 @@
 
     <div class="slide">
         <h1>10. 漢字の問題 (Kanji Practice)</h1>
+        <p>クリックすると読み方が出ます。</p>
         <div class="content">
             <div class="kanji-grid">
-                <div class="kanji-item">1. 出張</div><div class="kanji-item">2. 会社</div><div class="kanji-item">3. 会議</div><div class="kanji-item">4. 開発</div>
-                <div class="kanji-item">5. 名前</div><div class="kanji-item">6. 使う</div><div class="kanji-item">7. 資料</div><div class="kanji-item">8. 日本</div>
-                <div class="kanji-item">9. 行く</div><div class="kanji-item">10. 見る</div><div class="kanji-item">11. 新しい</div><div class="kanji-item">12. 同僚</div>
-                <div class="kanji-item">13. 共有</div><div class="kanji-item">14. 時間</div><div class="kanji-item">15. 入る</div><div class="kanji-item">16. 上手</div>
-                <div class="kanji-item">17. 話す</div><div class="kanji-item">18. 電話</div><div class="kanji-item">19. 担当</div><div class="kanji-item">20. 親切</div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">1. 出張<span class="yomi">しゅっちょう</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">2. 会社<span class="yomi">かいしゃ</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">3. 会議<span class="yomi">かいぎ</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">4. 開発<span class="yomi">かいはつ</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">5. 名前<span class="yomi">なまえ</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">6. 使う<span class="yomi">つかう</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">7. 資料<span class="yomi">しりょう</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">8. 日本<span class="yomi">にほん</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">9. 行く<span class="yomi">いく</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">10. 見る<span class="yomi">みる</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">11. 新しい<span class="yomi">あたらしい</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">12. 同僚<span class="yomi">どうりょう</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">13. 共有<span class="yomi">きょうゆう</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">14. 時間<span class="yomi">じかん</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">15. 入る<span class="yomi">はいる</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">16. 上手<span class="yomi">じょうず</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">17. 話す<span class="yomi">はなす</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">18. 電話<span class="yomi">でんわ</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">19. 担当<span class="yomi">たんとう</span></div>
+                <div class="kanji-item" onclick="this.classList.toggle('show')">20. 親切<span class="yomi">しんせつ</span></div>
             </div>
         </div>
     </div>
@@ -288,9 +318,12 @@
             slides[currentSlide].classList.remove('active');
             currentSlide = (n + slides.length) % slides.length;
             slides[currentSlide].classList.add('active');
-            // 回答をリセット
+            
+            // 漢字の表示状態とディクテーションの回答をリセット
             const answers = document.querySelectorAll('.answer');
             answers.forEach(a => a.style.display = 'none');
+            const kanjiItems = document.querySelectorAll('.kanji-item');
+            kanjiItems.forEach(item => item.classList.remove('show'));
         }
 
         function nextSlide() { showSlide(currentSlide + 1); }
@@ -301,7 +334,6 @@
             el.style.display = (el.style.display === 'block') ? 'none' : 'block';
         }
 
-        // キーボード操作
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight') nextSlide();
             if (e.key === 'ArrowLeft') prevSlide();
